@@ -220,7 +220,9 @@ if (localBookingForm) {
     WJR: 9000,
     MRE: 10000,
     NYK: 6500,
-    UKA: 8500,
+    UKA: 8400,
+    LAU: 7800,
+    MGR: 7200,
     LOK: 10000,
   };
   const demandBumps = { EDL: 300, KIS: 350, MBA: 250, MYD: 350, KTL: 350, HBY: 250, WJR: 250, MRE: 300 };
@@ -233,6 +235,10 @@ if (localBookingForm) {
     HBY: { outbound: [["8:00 AM", "9:00 AM", 60], ["4:15 PM", "5:15 PM", 60]], inbound: [["8:30 AM", "9:30 AM", 60], ["3:30 PM", "4:30 PM", 60]] },
     WJR: { outbound: [["6:30 AM", "8:00 AM", 90], ["3:45 PM", "5:15 PM", 90]], inbound: [["6:30 AM", "8:00 AM", 90], ["4:15 PM", "5:45 PM", 90]] },
     MRE: { outbound: [["7:00 AM", "7:45 AM", 45], ["3:30 PM", "4:15 PM", 45]], inbound: [["6:30 AM", "7:15 AM", 45], ["3:45 PM", "4:30 PM", 45]] },
+    UKA: { outbound: [["7:15 AM", "8:35 AM", 80], ["4:00 PM", "5:20 PM", 80]], inbound: [["8:00 AM", "9:20 AM", 80], ["4:45 PM", "6:05 PM", 80]] },
+    LAU: { outbound: [["7:00 AM", "8:45 AM", 105], ["3:30 PM", "5:15 PM", 105]], inbound: [["9:15 AM", "11:00 AM", 105], ["5:45 PM", "7:30 PM", 105]] },
+    MGR: { outbound: [["7:30 AM", "9:00 AM", 90], ["3:30 PM", "5:00 PM", 90]], inbound: [["9:30 AM", "11:00 AM", 90], ["5:30 PM", "7:00 PM", 90]] },
+    LOK: { outbound: [["7:00 AM", "8:30 AM", 90], ["3:30 PM", "5:00 PM", 90]], inbound: [["9:00 AM", "10:30 AM", 90], ["5:30 PM", "7:00 PM", 90]] },
   };
   const heldSeats = new Set(["1D", "2D", "3D", "7C", "8B", "11C", "12B"]);
   const seatLetters = ["A", "B", "C", "D"];
@@ -243,7 +249,11 @@ if (localBookingForm) {
   });
   const money = (amount) => `Ksh ${new Intl.NumberFormat("en-KE").format(amount)}`;
   const kes = (amount) => new Intl.NumberFormat("en-KE").format(amount);
-  const inquiryOnlyRoutes = new Set(additionalDestinations.map((destination) => destination.code));
+  const inquiryOnlyRoutes = new Set(
+    additionalDestinations
+      .filter((destination) => destination.type === "Private charter")
+      .map((destination) => destination.code)
+  );
   const escapeHtml = (value) =>
     String(value ?? "").replace(/[&<>"']/g, (character) => ({
       "&": "&amp;",
