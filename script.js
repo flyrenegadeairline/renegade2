@@ -192,7 +192,9 @@ if (localBookingForm) {
   const tripRadios = Array.from(localBookingForm.querySelectorAll('input[name="trip"]'));
   const additionalDestinations = [
     { code: "NYK", name: "Nanyuki", fare: 6500, type: "Private charter" },
-    { code: "UKA", name: "Ukunda (Diani)", fare: 8500, type: "Route fare" },
+    { code: "UKA", name: "Ukunda (Diani)", fare: 8400, type: "Route fare" },
+    { code: "LAU", name: "Lamu", fare: 7800, type: "Route fare" },
+    { code: "MGR", name: "Migori", fare: 7200, type: "Route fare" },
     { code: "LOK", name: "Lodwar", fare: 10000, type: "Route fare" },
   ];
   const charterRoutes = [
@@ -212,7 +214,7 @@ if (localBookingForm) {
     EDL: 5500,
     KIS: 6500,
     MBA: 6500,
-    MYD: 7500,
+    MYD: 7000,
     KTL: 7000,
     HBY: 7800,
     WJR: 9000,
